@@ -1,0 +1,238 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Gemini Smart Tutor AI - Dark Education Theme */
+    --background: 220 25% 5%;
+    --foreground: 230 25% 97%;
+    --card: 220 20% 8%;
+    --card-foreground: 230 25% 97%;
+    --popover: 220 20% 8%;
+    --popover-foreground: 230 25% 97%;
+    --primary: 168 76% 50%;
+    --primary-foreground: 220 25% 5%;
+    --secondary: 220 15% 12%;
+    --secondary-foreground: 230 25% 97%;
+    --muted: 220 15% 15%;
+    --muted-foreground: 215 15% 65%;
+    --accent: 168 76% 50%;
+    --accent-foreground: 220 25% 5%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 15% 18%;
+    --input: 220 15% 15%;
+    --ring: 168 76% 50%;
+    --radius: 1.75rem;
+    
+    /* Custom Education Colors */
+    --teal: 168 76% 50%;
+    --cyan: 187 94% 53%;
+    --violet: 258 90% 76%;
+    --amber: 38 92% 50%;
+    --rose: 350 89% 71%;
+    --navy: 220 25% 5%;
+    --navy-light: 220 20% 10%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+}
+
+@layer components {
+  /* Dot Grid Background */
+  .dot-grid {
+    background-image: radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  
+  /* Glass Card Effect */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(12px);
+  }
+  
+  /* Glow Effects */
+  .glow-teal {
+    box-shadow: 0 18px 60px rgba(45, 212, 191, 0.18);
+  }
+  
+  .glow-cyan {
+    box-shadow: 0 18px 60px rgba(34, 211, 238, 0.18);
+  }
+  
+  .glow-violet {
+    box-shadow: 0 18px 60px rgba(167, 139, 250, 0.18);
+  }
+  
+  .glow-amber {
+    box-shadow: 0 18px 60px rgba(245, 158, 11, 0.18);
+  }
+  
+  .glow-rose {
+    box-shadow: 0 18px 60px rgba(251, 113, 133, 0.18);
+  }
+  
+  /* Border Colors */
+  .border-cyan-glow {
+    border: 1px solid rgba(34, 211, 238, 0.22);
+  }
+  
+  .border-violet-glow {
+    border: 1px solid rgba(167, 139, 250, 0.22);
+  }
+  
+  .border-amber-glow {
+    border: 1px solid rgba(245, 158, 11, 0.22);
+  }
+  
+  .border-rose-glow {
+    border: 1px solid rgba(251, 113, 133, 0.22);
+  }
+  
+  /* Pipeline Step Cards */
+  .pipeline-card {
+    @apply rounded-[28px] p-5 flex flex-col items-center justify-center gap-3 transition-all duration-300;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  
+  .pipeline-card.active {
+    background: rgba(255, 255, 255, 0.08);
+    transform: scale(1.02);
+  }
+  
+  /* Output Frame */
+  .output-frame {
+    @apply rounded-[34px] overflow-hidden;
+    background: rgba(255, 255, 255, 0.02);
+  }
+  
+  /* Button Styles */
+  .btn-primary {
+    @apply px-6 py-3 rounded-full font-medium transition-all duration-200;
+    background: hsl(var(--teal));
+    color: hsl(var(--navy));
+  }
+  
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(45, 212, 191, 0.35);
+  }
+  
+  .btn-outline {
+    @apply px-6 py-3 rounded-full font-medium transition-all duration-200 border;
+    border-color: rgba(255, 255, 255, 0.15);
+    color: hsl(var(--foreground));
+  }
+  
+  .btn-outline:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+  
+  /* Typography */
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(var(--teal)) 0%, hsl(var(--cyan)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Label/Microcopy */
+  .label-micro {
+    @apply text-xs font-medium uppercase tracking-widest;
+    color: hsl(var(--muted-foreground));
+  }
+  
+  /* Animations */
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.85; }
+    50% { opacity: 1; }
+  }
+  
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+  
+  .animate-pulse-glow {
+    animation: pulse-glow 3.5s ease-in-out infinite;
+  }
+  
+  .animate-slide-up {
+    animation: slide-up 0.7s ease-out forwards;
+  }
+  
+  .animate-fade-in {
+    animation: fade-in 0.6s ease-out forwards;
+  }
+  
+  /* Stagger delays */
+  .stagger-1 { animation-delay: 0.08s; }
+  .stagger-2 { animation-delay: 0.16s; }
+  .stagger-3 { animation-delay: 0.24s; }
+  .stagger-4 { animation-delay: 0.32s; }
+  .stagger-5 { animation-delay: 0.40s; }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--navy));
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Selection */
+::selection {
+  background: rgba(45, 212, 191, 0.3);
+  color: hsl(var(--foreground));
+}
